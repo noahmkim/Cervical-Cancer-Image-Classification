@@ -23,3 +23,8 @@ The random split put crops of the same slide in both train and test. Re-tested w
 | UNI2-h | 0.803 | 0.576 |
 
 The slide-grouped numbers are the realistic estimate. Full numbers: `results_slide_grouped.csv`.
+
+## UMAP of embeddings
+Each dot is one image, colored by true class. Tight islands are likely single slides, which is why the random split was too optimistic.
+
+![UMAP of Virchow2 and UNI2-h embeddings](umap_embeddings.png)

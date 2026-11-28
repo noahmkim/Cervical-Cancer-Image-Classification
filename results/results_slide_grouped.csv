@@ -1,0 +1,3 @@
+model,split,accuracy,macro_f1
+Virchow2,slide-grouped,0.5896892655367232,0.5640127195273571
+UNI2-h,slide-grouped,0.6094632768361582,0.5760462686236767

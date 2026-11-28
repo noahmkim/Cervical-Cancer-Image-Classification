@@ -1,30 +1,31 @@
 # Foundation model results
 
-Frozen embeddings + logistic regression. Test set, n = 1366.
+Frozen Virchow2 / UNI2-h embeddings + logistic regression (regularization tuned on val).
+
+## Final results (slide-grouped split)
+
+Split: `splits_slide_grouped.csv`. No slide or duplicate image appears in more than one of train/val/test. Test n = 1393.
 
 | Model | Accuracy | Macro-F1 |
 |---|---|---|
-| Virchow2 | 0.822 | 0.816 |
-| UNI2-h | 0.816 | 0.803 |
+| Virchow2 | 0.600 | 0.563 |
+| UNI2-h | 0.595 | 0.554 |
 
-## Virchow2
-![Virchow2 confusion matrix](1795822843588___results___14_1.png)
+![Confusion matrices, slide-grouped test](cm_slide_grouped.png)
 
-## UNI2-h
-![UNI2-h confusion matrix](1795822843588___results___14_3.png)
+## Why not the random split?
 
-## Leakage check: hold out whole slides
-
-The random split put crops of the same slide in both train and test. Re-tested with each slide kept entirely in train or test (test n = 1416). Slide IDs inferred from file names.
+The original random split (`splits.csv`) put photos of the same slide in both train and test, so the model could recognize slides instead of cells. Scores on it were inflated:
 
 | Model | Random split (macro-F1) | Slide-grouped split (macro-F1) |
 |---|---|---|
-| Virchow2 | 0.816 | 0.564 |
-| UNI2-h | 0.803 | 0.576 |
+| Virchow2 | 0.816 | 0.563 |
+| UNI2-h | 0.803 | 0.554 |
 
-The slide-grouped numbers are the realistic estimate. Full numbers: `results_slide_grouped.csv`.
+Old (inflated) confusion matrices: [Virchow2](1795822843588___results___14_1.png), [UNI2-h](1795822843588___results___14_3.png).
 
 ## UMAP of embeddings
-Each dot is one image, colored by true class. Tight islands are likely single slides, which is why the random split was too optimistic.
+
+Each dot is one image, colored by true class (no train/test split involved). Tight islands are likely single slides, which is why the random split was too optimistic.
 
 ![UMAP of Virchow2 and UNI2-h embeddings](umap_embeddings.png)

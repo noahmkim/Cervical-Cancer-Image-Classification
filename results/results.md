@@ -1,17 +1,27 @@
-# Foundation model results
+# Results
 
-Frozen Virchow2 / UNI2-h embeddings + logistic regression (regularization tuned on val).
+Classifying Pap smear images into 5 classes: NILM (normal), ASCUS, LSIL, HSIL (precancer), SCC (cancer).
 
 ## Final results (slide-grouped split)
 
 Split: `splits_slide_grouped.csv`. No slide or duplicate image appears in more than one of train/val/test. Test n = 1393.
 
-| Model | Accuracy | Macro-F1 |
-|---|---|---|
-| Virchow2 | 0.600 | 0.563 |
-| UNI2-h | 0.595 | 0.554 |
+| Model | Training | Accuracy | Macro-F1 | SCC predicted as NILM |
+|---|---|---|---|---|
+| Virchow2 (pathology) | frozen + logistic regression | 0.600 | 0.563 | 0 |
+| UNI2-h (pathology) | frozen + logistic regression | 0.595 | 0.554 | 1 |
+| ResNet50 (ImageNet) | fine-tuned, all layers | 0.570 | 0.543 | 12 |
+| ResNet50 (ImageNet) | frozen + linear head, 5 epochs | 0.472 | 0.431 | 13 |
 
-![Confusion matrices, slide-grouped test](cm_slide_grouped.png)
+The pathology models, with no training on our images, match or beat a fully fine-tuned ImageNet CNN and almost never call cancer normal. Differences of 2-3 points are within noise for a single test set.
+
+Fine-tuned ResNet50: AdamW, lr 1e-4 with cosine decay, 12 epochs, best epoch (7) chosen on val. Frozen ResNet50: see `resnet50.ipynb` (confusion matrix inside).
+
+### Pathology models
+![Confusion matrices, Virchow2 and UNI2-h](cm_slide_grouped.png)
+
+### Fine-tuned ResNet50
+![Confusion matrix, fine-tuned ResNet50](cm_resnet50_finetuned.png)
 
 ## Why not the random split?
 

@@ -1,0 +1,2 @@
+model,split,best_C,accuracy,macro_f1
+resnet50_finetuned,slide-grouped,,0.5699928212491027,0.543184763783416

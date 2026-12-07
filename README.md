@@ -35,7 +35,7 @@ Full write-up, confusion matrices, and UMAP plots: [`results/results.md`](result
 |---|---|
 | `starter.ipynb` | Shared team template: data download, PyTorch loaders, and common evaluation (accuracy, macro-F1, confusion matrix) |
 | `resnet50_finetuned.ipynb` | Full fine-tuning of ResNet50 (AdamW, cosine LR, mixed precision, best epoch chosen on validation) |
-| `resnet50.ipynb` | Frozen ResNet50 baseline |
+| `resnet50.ipynb` | Frozen ResNet50 baseline (Jingyi Yu) |
 | `splits_slide_grouped.csv` | Leakage-free split used for all final results |
 | `splits.csv` | Original random split (kept to show the leakage effect) |
 | `results/` | Result tables, confusion matrices, UMAP plots |
@@ -44,9 +44,7 @@ Virchow2 and UNI2-h are gated models on Hugging Face. You need to request access
 
 ## Team
 
-Team of three for CAIS++ Fall 2026.
-
-- **Noah Kim:** built the shared slide-grouped split (and found the leakage), ran the Virchow2/UNI2-h pipeline, fine-tuned ResNet50, made the confusion matrices and UMAP plots, and wrote the results.
-- **Teammates:** frozen ResNet50 baseline and shared work on the poster and talk.
+- **Noah Kim:** wrote the shared starter notebook, built the slide-grouped split (and found the leakage), ran the Virchow2/UNI2-h pipeline, fine-tuned ResNet50, made the confusion matrices and UMAP plots, and wrote the results.
+- **Jingyi Yu:** built and evaluated the frozen ImageNet ResNet50 baseline (`resnet50.ipynb`, `results_resnet50.csv`).
 
 Built with Python, PyTorch, torchvision, Hugging Face (timm), scikit-learn, pandas, NumPy, UMAP, and matplotlib on Kaggle and Colab GPU notebooks.
